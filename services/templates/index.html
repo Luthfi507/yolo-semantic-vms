@@ -5,15 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Video Semantic Search &amp; Tracking Dashboard</title>
-    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css?v=4">
 </head>
 
 <body>
-<div class="container">
+<div class="container app-shell">
     {% include "partials/header.html" %}
-    {% include "partials/search_form.html" %}
-    {% include "partials/player_analytics.html" %}
-    {% include "partials/results_gallery.html" %}
+    <div class="workspace-layout">
+        {% include "partials/player_panel.html" %}
+        <div class="search-fixed">
+            {% include "partials/search_form.html" %}
+        </div>
+        <div class="content-column">
+            {% include "partials/kpi_cards.html" %}
+            {% include "partials/analytics_panel.html" %}
+            {% include "partials/results_gallery.html" %}
+        </div>
+    </div>
 </div>
 
 <script id="dashboard-config" type="application/json">
@@ -25,7 +33,7 @@
     "end": end
 } | tojson }}
 </script>
-<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/dashboard.js?v=4"></script>
 </body>
 
 </html>

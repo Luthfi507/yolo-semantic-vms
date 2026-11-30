@@ -24,16 +24,18 @@
         const durEl = document.getElementById("durationDisplay");
         const badgeEl = document.getElementById("activeTrackBadge");
 
-        if (startVal !== null && endVal !== null) {
-            startEl.textContent = `${Number(startVal).toFixed(2)}s`;
-            endEl.textContent = `${Number(endVal).toFixed(2)}s`;
-            durEl.textContent = `${Math.max(0, Number(endVal) - Number(startVal)).toFixed(2)}s`;
-        } else {
-            startEl.textContent = "-";
-            endEl.textContent = "-";
-            durEl.textContent = "-";
+        if (startEl && endEl && durEl) {
+            if (startVal !== null && endVal !== null) {
+                startEl.textContent = `${Number(startVal).toFixed(2)}s`;
+                endEl.textContent = `${Number(endVal).toFixed(2)}s`;
+                durEl.textContent = `${Math.max(0, Number(endVal) - Number(startVal)).toFixed(2)}s`;
+            } else {
+                startEl.textContent = "-";
+                endEl.textContent = "-";
+                durEl.textContent = "-";
+            }
         }
-        if (label) {
+        if (label && badgeEl) {
             badgeEl.textContent = label;
         }
     }
@@ -244,6 +246,13 @@
                 `Track #${detail.id} (${detail.name})`
             );
             seekAndPlay(activeStart, activeEnd);
+
+            if (window.innerWidth <= 768) {
+                video.closest(".player-column")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest",
+                });
+            }
         } catch (err) {
             console.error(err);
             alert(err.message);
