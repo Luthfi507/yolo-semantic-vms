@@ -8,6 +8,15 @@ This project provides an end-to-end pipeline for video object tracking, multimod
 
 ---
 
+## Demo
+Example output of the dashboard and semantic search pipeline:
+
+<video src="assets/demo.mp4" controls width="100%"></video>
+
+If the video player does not render in your viewer, open [assets/demo.mp4](assets/demo.mp4) directly.
+
+---
+
 ## Input Video
 - **Sample video:** `tests/walking.mp4`
 - **Source:** [YouTube](https://youtu.be/YzcawvDGe4Y)
@@ -60,6 +69,8 @@ Web UI (/) & REST API (/api/*)
 │   ├─ walking.mp4                 # Default sample video
 │   └─ test_api.py                 # Unit tests for dashboard routes, API & static mounts
 ├─ docker-compose.yml              # Infrastructure stack (qdrant, mlflow, prometheus, grafana, …)
+├─ assets/
+│   └─ demo.mp4                    # Demo video showing pipeline & dashboard output
 └─ README.md                       # Project documentation
 ```
 
