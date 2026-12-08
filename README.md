@@ -11,9 +11,7 @@ This project provides an end-to-end pipeline for video object tracking, multimod
 ## Demo
 Example output of the dashboard and semantic search pipeline:
 
-<video src="assets/demo.mp4" controls width="100%"></video>
-
-If the video player does not render in your viewer, open [assets/demo.mp4](assets/demo.mp4) directly.
+![Demo Application](assets/demo.gif)
 
 ---
 
